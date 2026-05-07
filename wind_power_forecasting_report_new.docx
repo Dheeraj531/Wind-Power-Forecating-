@@ -1,0 +1,46 @@
+CONTENTS
+CHAPTER NO             NAME OF THE CHAPTER                                 PAGE NO
+                                                 Abstract                                                                    i 
+                                                 List of figures                                                     ii
+                                                 List of screens                                                       iii
+                                                 List of abbreviations                                       iv
+Chapter 1                                INTRODUCTION
+1.1	INTRODUCTION                                                                 			1
+1.2	EXISTING SYSTEM                                                               		7
+1.3	DISADVANTAGES OF EXISTING SYSTEM    				9
+1.4	PROPOSED SYSTEM                                                             		10
+1.5	ADVANTAGES OF PROPOSED SYSTEM                                     		10
+Chapter 2                                ANALYSIS
+      2.1                                      INTRODUCTION                                                          	12
+      2.2                                      SOFTWARE REQUIREMENTS SPECIFICATION        	12
+                2.2.1                         User Requirements                                             		12
+                2.2.2                         Software Requirements                                		13
+                2.2.3                         Hardware Requirements                                    		13
+      2.3                                      FLOWCHART                                                               	13
+Chapter 3 			 DESIGN    
+      3.1                                      STEPS INVOLVED IN WIND POWER FORECASTING             15                                               
+                3.1.1                         Data Gathering and Data Pre-processing                              15
+    3.1.2                         Training the Model                                                                15
+                3.1.3                        Final Prediction model integration				16 
+      3.2                                      MODULES INVOLVED IN WIND POWER FORECASTING      16                                  
+      3.3                                      DFD/UML DIAGRAMS                                                       18
+Chapter 4                               IMPLEMENTATION & DETAILS
+      4.1                                      INTRODUCTION                                                             	27
+      4.2                                      EXPLANATION OF KEY FUNCTIONS                        	39
+      4.3                                      METHOD OF IMPLEMENTATION                                   	40  
+              4.3.1                           Machine Learning Models                                		40
+              4.3.2                           Output Screens                                                       		47
+              4.3.3                           Result Analysis                                                        		54
+
+Chapter 5                               TESTING & VALIDATION
+      5.1                                      INTRODUCTION                                                              	55
+      5.2                                      DESIGN OF EVALUATION METRICS                             57
+      5.3                                      VALIDATION                                                                 	57
+Chapter 6                                CONCLUSION & FUTURE ENHANCEMENT
+     6.1                                       CONCLUSION                                                              	58
+     6.2                                       FUTURE ENHANCEMENT                                               	58
+Chapter 7                                BIBILOGRAPHY					59
+
+---
+
+[The rest of the report will be assembled with all requested sections, code, dataset samples, images, and graphs.]

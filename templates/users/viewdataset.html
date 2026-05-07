@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dataset Viewer - Wind Power Forecasting{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        padding-top: 70px;
+    }
+
+    .navbar-custom {
+        background: linear-gradient(135deg, #4A235A 0%, #6C3483 100%);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .navbar-custom .navbar-brand {
+        background: linear-gradient(135deg, #FFFFFF 0%, #FFD700 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .navbar-custom .nav-link {
+        color: white !important;
+    }
+
+    .dataset-container {
+        max-width: 1400px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .dataset-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: var(--shadow-xl);
+        overflow: hidden;
+        animation: slideUp 0.6s ease-out;
+    }
+
+    .dataset-header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: white;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .dataset-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .dataset-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+    }
+
+    .dataset-subtitle {
+        font-size: 0.95rem;
+        opacity: 0.9;
+    }
+
+    .dataset-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        padding: 20px;
+        background: rgba(108, 52, 131, 0.05);
+        border-bottom: 1px solid rgba(108, 52, 131, 0.1);
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-label {
+        color: var(--gray);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 5px;
+    }
+
+    .stat-value {
+        color: var(--primary);
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .table-wrapper {
+        padding: 30px;
+        overflow-x: auto;
+    }
+
+    .table-container {
+        border-radius: 12px;
+        overflow: hidden;
+        max-height: 700px;
+        overflow-y: auto;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    table thead {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    table th {
+        padding: 16px 12px;
+        text-align: left;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+    table td {
+        padding: 12px;
+        border-bottom: 1px solid #e9ecef;
+        color: var(--dark);
+    }
+
+    table tbody tr:hover {
+        background: rgba(108, 52, 131, 0.08);
+        transition: var(--transition);
+    }
+
+    table tbody tr:nth-child(even) {
+        background: rgba(108, 52, 131, 0.02);
+    }
+
+    table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .scrollbar-hint {
+        color: var(--gray);
+        font-size: 0.85rem;
+        text-align: center;
+        padding: 10px;
+        background: rgba(108, 52, 131, 0.05);
+        border-top: 1px solid #e9ecef;
+    }
+
+    .info-banner {
+        background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(108, 52, 131, 0.1) 100%);
+        border-left: 4px solid var(--info);
+        padding: 16px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(52, 152, 219, 0.2);
+        animation: slideInDown 0.4s ease-out;
+    }
+
+    .info-banner strong {
+        color: var(--info);
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 40px;
+        color: var(--gray);
+    }
+
+    .no-data-icon {
+        font-size: 3rem;
+        color: var(--gray);
+        opacity: 0.5;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+        .dataset-header {
+            padding: 25px;
+        }
+
+        .dataset-title {
+            font-size: 1.5rem;
+        }
+
+        .dataset-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .table-wrapper {
+            padding: 15px;
+        }
+
+        table th, table td {
+            padding: 8px;
+            font-size: 0.85rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block contents %}
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-wind"></i> Wind Power Forecasting
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'UserHome' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'viewdataset' %}">Dataset</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'train' %}">Training</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'predict' %}">Prediction</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="dataset-container">
+    <div class="dataset-card">
+        <!-- Header -->
+        <div class="dataset-header">
+            <div class="dataset-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <h1 class="dataset-title">Wind Power Dataset</h1>
+            <p class="dataset-subtitle">Comprehensive meteorological data for wind energy analysis</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="dataset-stats">
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-list"></i> Total Records</div>
+                <div class="stat-value">50K+</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-columns"></i> Features</div>
+                <div class="stat-value">5</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-temperature-high"></i> Variables</div>
+                <div class="stat-value">Wind/Power</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-check-circle"></i> Status</div>
+                <div class="stat-value" style="color: var(--success);">Ready</div>
+            </div>
+        </div>
+
+        <!-- Info Banner -->
+        <div style="padding: 20px 30px;">
+            <div class="info-banner">
+                <i class="fas fa-info-circle"></i> <strong>Dataset Information:</strong> This dataset contains 
+                real-world wind farm measurements including wind speed, direction, temperature, pressure, and 
+                power generation outputs for machine learning model training.
+            </div>
+
+            <!-- Table Section -->
+            <div class="table-container">
+                {% if table %}
+                    {{ table|safe }}
+                {% else %}
+                    <div class="no-data">
+                        <div class="no-data-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <h3>No Data Available</h3>
+                        <p>The dataset is currently loading or unavailable.</p>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="scrollbar-hint">
+                <i class="fas fa-arrow-right"></i> Scroll horizontally to view all columns
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

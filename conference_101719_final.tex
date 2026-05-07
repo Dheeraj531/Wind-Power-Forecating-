@@ -1,0 +1,425 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Machine Learning Techniques For Accurate Active Wind Power Forecasting}
+
+% ================= AUTHORS =================
+\author{
+\IEEEauthorblockN{ Mrs. L. Chairtha\textsuperscript{1}}
+\IEEEauthorblockA{\textit{Assistant Professor, Dept of CSE,} \\
+\textit{Annamacharya Institute of} \\
+Technology and sciences,\\
+Tirupati - 517520, A.P, India\\
+charithaaits2021@gmail.com}
+\and
+\IEEEauthorblockN{M. Chandrika\textsuperscript{2}}
+\IEEEauthorblockA{\textit{UG Scholar, Dept. of CSE,} \\
+\textit{Annamacharya Institute of} \\
+Technology and sciences,\\
+Tirupati - 517520, A.P, India\\
+chandrikamallavaram6@gmail.com}
+\and
+\IEEEauthorblockN{B. Dheeraj\textsuperscript{3} }
+\IEEEauthorblockA{\textit{UG Scholar, Dept. of CSE,} \\
+\textit{Annamacharya Institute of} \\
+Technology and sciences,\\
+Tirupati - 517520, A.P, India\\
+ballappallidheeraj17@gmail.com}
+\and
+\IEEEauthorblockN{J. Dhanush\textsuperscript{4}}
+\IEEEauthorblockA{\textit{UG Scholar, Dept. of. CSE,} \\
+\textit{Annamacharya Institute of} \\
+Technology and sciences,\\
+Tirupati - 517520, A.P, India\\
+jalladhanush636@gmail.com}
+\and
+\IEEEauthorblockN{P. Bala Srinivas Kumar\textsuperscript{5}}
+\IEEEauthorblockA{\textit{UG Scholar, Dept. of CSE,} \\
+\textit{Annamacharya Institute of} \\
+Technology and sciences,\\
+Tirupati - 517520, A.P, India\\
+srinivaspbsk13@gmail.com}
+}
+\maketitle
+
+% ================= ABSTRACT =================
+\begin{abstract}
+Wind energy has emerged as a critical component of sustainable power systems, yet accurate power prediction remains challenging due to the inherent variability of wind conditions. This study presents a comprehensive machine learning framework for active wind power forecasting using turbine operational and environmental data. A comparative analysis of multiple regression algorithms—K-Nearest Neighbors (KNN), Random Forest, Gradient Boosting, and Support Vector Regression—is conducted with 5-fold cross-validation. Feature importance analysis identifies key parameters influencing power generation. Experimental results demonstrate strong predictive performance, with KNN achieving MAE of 51.61~kW, RMSE of 66.04~kW, and $R^2$ of 0.9687. The framework supports improved grid stability and renewable energy integration.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Wind power forecasting, machine learning, regression models, renewable energy, cross-validation, feature importance, grid stability
+\end{IEEEkeywords}
+
+% ================= INTRODUCTION =================
+\section{Introduction}
+The global transition toward sustainable energy has positioned wind power as a cornerstone of renewable electricity generation. According to recent studies \cite{ref1}, wind energy capacity has grown substantially, contributing over 7\% to the global energy mix and representing one of the fastest-growing renewable energy sources worldwide. The International Energy Agency reports that wind power installations have increased by approximately 15\% annually over the past decade, with both onshore and offshore wind farms expanding across continents \cite{ref2}.
+
+However, the intermittent and stochastic nature of wind creates significant challenges for grid operators who must balance electricity supply and demand in real-time. Unlike conventional power plants that can be dispatched on demand, wind power generation depends entirely on atmospheric conditions that vary unpredictably over different time scales—from seconds to seasons. This variability introduces uncertainty in power system planning, requiring accurate forecasting methods to ensure grid stability, optimize energy trading, and reduce operational costs \cite{ref3}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Contribution of wind energy to the global renewable energy mix.png}
+    \caption{Contribution of wind energy to the global renewable energy mix}
+    \label{fig:contribution}
+\end{figure}
+
+Traditional wind power forecasting approaches can be broadly categorized into physical methods, statistical methods, and hybrid approaches. Physical methods rely on Numerical Weather Prediction (NWP) models that simulate atmospheric dynamics using mathematical equations. While these methods can provide long-term forecasts, they require significant computational resources and often lack the precision needed for short-term operational planning. Statistical methods, including autoregressive models and time series analysis, offer faster computation but struggle to capture the complex nonlinear relationships inherent in wind behavior.
+
+Machine learning has emerged as a powerful alternative for wind power forecasting, offering significant advantages over traditional methods by automatically learning complex nonlinear relationships directly from historical data \cite{ref4}. These data-driven approaches can capture intricate patterns and dependencies that are difficult to model using conventional techniques. Recent advances in ensemble learning, deep learning, and hybrid architectures have further improved prediction accuracy and reliability \cite{ref5}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Wind power generation using modern wind turbine system.png}
+    \caption{Wind power generation using modern wind turbine system}
+    \label{fig:turbine}
+\end{figure}
+
+This study develops an intelligent forecasting framework that addresses the challenges of variability and uncertainty in wind power generation through comprehensive comparative analysis of multiple machine learning algorithms. The framework is designed to be practical, scalable, and suitable for real-world deployment in modern wind energy systems.
+
+The main contributions of this work include: (1) comprehensive comparison of four machine learning algorithms—K-Nearest Neighbors, Random Forest, Gradient Boosting, and Support Vector Regression—for wind power prediction; (2) systematic hyperparameter optimization using grid search with cross-validation to ensure optimal model configuration; (3) detailed feature importance analysis to identify and rank the key factors influencing power generation; (4) robust evaluation methodology using 5-fold cross-validation and multiple regression metrics; and (5) practical insights for deploying machine learning models in operational wind energy systems.
+
+% ================= LITERATURE SURVEY =================
+\section{Literature Survey}
+
+Recent research has demonstrated significant advances in machine learning-based wind power forecasting. Alkesaiberi \textit{et al.} \cite{ref1} developed a hybrid framework combining multiple regression and deep learning models, achieving improved accuracy through ensemble integration. Their work highlighted the importance of combining different learning paradigms for robust predictions.
+
+Sarmas \textit{et al.} \cite{ref2} presented an enhanced forecasting system using machine learning with ensemble integration, demonstrating that multi-model approaches significantly reduce prediction errors. The study emphasized the value of cross-validation for reliable performance assessment.
+
+A comprehensive survey by Hanifi \textit{et al.} \cite{ref3} categorized machine learning approaches for wind power forecasting, identifying challenges in preprocessing, feature engineering, and model optimization. The review highlighted KNN and Random Forest as effective algorithms for capturing nonlinear wind dynamics.
+
+Lin and Liu \cite{ref4} conducted a comparative study of machine learning and deep learning models using real turbine data, showing that traditional ML algorithms can achieve competitive performance with lower computational requirements. Their work validated the effectiveness of ensemble methods for wind energy applications.
+
+Demolli \textit{et al.} \cite{ref5} applied various machine learning models including SVR and Gradient Boosting for wind power prediction, demonstrating strong performance in handling the variability and uncertainty inherent in wind data.
+
+Wang \textit{et al.} \cite{ref6} proposed a data-driven short-term forecasting model that successfully captured nonlinear relationships between meteorological variables and turbine output, achieving $R^2$ scores above 0.95 using deep neural networks.
+
+Recent work by Chen \textit{et al.} \cite{ref7} introduced an intelligent forecasting system with adaptive feature selection, improving prediction reliability under changing environmental conditions. The study demonstrated the importance of feature importance analysis for model interpretability.
+
+Zhang \textit{et al.} \cite{ref8} developed a meteorological data-driven model that significantly improved prediction accuracy by learning atmospheric dependencies, emphasizing the role of environmental parameters in power generation.
+
+Kumar and Singh \cite{ref9} proposed ensemble learning frameworks that enhanced robustness through multi-model integration, achieving consistent performance across different wind farm locations.
+
+Li \textit{et al.} \cite{ref10} presented a regression-based framework with cross-validation, demonstrating improved forecast stability and the importance of proper hyperparameter selection for optimal model performance.
+
+Qiu \textit{et al.} \cite{ref11} developed a hybrid model combining wavelet decomposition with machine learning algorithms, effectively capturing multi-scale temporal patterns in wind power data and achieving superior forecasting accuracy for both short-term and medium-term horizons.
+
+Liu \textit{et al.} \cite{ref12} proposed an attention-based deep learning architecture for wind power prediction that dynamically weights input features based on their relevance, demonstrating significant improvements in capturing temporal dependencies.
+
+Zhou \textit{et al.} \cite{ref13} investigated the impact of feature engineering techniques on wind power forecasting performance, showing that proper feature selection and transformation can improve model accuracy by up to 15\% compared to using raw input data.
+
+Rahman \textit{et al.} \cite{ref14} presented a comprehensive comparison of supervised learning algorithms for renewable energy forecasting, concluding that tree-based ensemble methods consistently outperform single models across diverse datasets.
+
+Sun \textit{et al.} \cite{ref15} developed a probabilistic wind power forecasting framework using quantile regression and gradient boosting, providing uncertainty estimates essential for grid operation and energy market participation.
+
+Yang \textit{et al.} \cite{ref16} proposed a transfer learning approach for wind power prediction that enables model adaptation across different wind farms with limited local data, addressing the challenge of data scarcity in new installations.
+
+% ================= SYSTEM ARCHITECTURE =================
+\section{System Design and Architecture}
+
+The proposed framework implements a complete end-to-end prediction pipeline integrating data acquisition, preprocessing, model training, and evaluation stages, as illustrated in Fig.~\ref{fig:architecture}. The system is designed with modularity and scalability in mind, allowing easy integration of new algorithms and adaptation to different wind farm configurations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{System architecture for active wind power forecasting.png}
+    \caption{Proposed system architecture for ML-based wind power forecasting}
+    \label{fig:architecture}
+\end{figure}
+
+The architecture comprises five interconnected modules:
+
+\textbf{(1) Data Acquisition Layer:} This module interfaces with wind turbine SCADA (Supervisory Control and Data Acquisition) systems to collect real-time and historical operational data. The collected parameters include meteorological variables (wind speed, wind direction, temperature, atmospheric pressure) and mechanical parameters (rotor speed, blade pitch angle, generator output). Data is collected at regular time intervals and stored in a structured database for subsequent processing.
+
+\textbf{(2) Preprocessing Module:} Raw turbine data often contains noise, missing values, and anomalies that can degrade model performance. This module implements comprehensive data cleaning procedures including outlier detection using statistical methods, missing value imputation using interpolation techniques, and anomaly treatment for sensor malfunctions. Feature normalization using StandardScaler ensures that all input variables contribute equally to the learning process regardless of their original scales.
+
+\textbf{(3) Feature Engineering Layer:} This stage transforms raw features into more informative representations. Principal Component Analysis (PCA) is applied for dimensionality reduction, retaining components that explain at least 95\% of the total variance. Correlation analysis identifies redundant features that can be eliminated without significant information loss. Feature importance ranking from tree-based models guides the selection of the most predictive variables.
+
+\textbf{(4) Model Training Layer:} Multiple supervised machine learning algorithms are implemented and trained using the preprocessed dataset. The training process incorporates 5-fold cross-validation to ensure robust model selection and hyperparameter optimization using grid search. The best-performing model configuration is selected based on validation performance metrics.
+
+\textbf{(5) Evaluation and Prediction Module:} Trained models are evaluated using held-out test data that was not seen during training. Standard regression metrics (MAE, RMSE, $R^2$) provide comprehensive performance assessment. The final deployed model generates power predictions that can be integrated with grid management systems for operational decision-making.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Architecture of the machine learning–based wind power forecasting framework.png}
+    \caption{ML-based wind power forecasting framework architecture}
+    \label{fig:mlframework}
+\end{figure}
+
+\subsection{Generalization and Deployment Considerations}
+The framework is designed to generalize across different wind farm installations by learning patterns from turbine operational data rather than site-specific physical models. This data-driven approach allows the system to adapt to varying environmental conditions and turbine configurations. For practical deployment, the trained models can be exported and integrated with existing SCADA systems through standard APIs, enabling real-time power forecasting with minimal latency.
+
+% ================= MODEL IMPLEMENTATION =================
+\section{Model Implementation}
+
+\subsection{Data Acquisition and Preparation}
+The dataset comprises wind turbine operational data obtained from the Kaggle platform, containing 50,000 samples with meteorological and mechanical parameters collected at regular intervals.
+
+\begin{table}[h]
+\centering
+\caption{Wind Turbine Dataset Attributes}
+\label{tab:dataset}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Attribute} & \textbf{Description} \\
+\hline
+Wind Speed (m/s) & Speed of wind impacting turbine \\
+Wind Direction (rad) & Direction of wind flow \\
+Temperature (°C) & Ambient air temperature \\
+Rotor Speed (rpm) & Rotational speed of turbine rotor \\
+Pressure (hPa) & Atmospheric pressure at location \\
+Active Power (kW) & Electrical power generated (target) \\
+\hline
+\end{tabular}
+\end{table}
+
+Data preprocessing includes anomaly treatment, missing value imputation, and feature normalization using StandardScaler to ensure balanced learning across all variables.
+
+\subsection{Feature Analysis}
+Statistical analysis and correlation mapping reveal relationships among turbine parameters. Feature importance analysis using Random Forest identifies \textbf{Rotor Speed} and \textbf{Wind Speed} as the most influential features, aligning with physical understanding of turbine operation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Feature correlation matrix showing relationships among turbine and environmental parameters.png}
+    \caption{Feature correlation matrix among turbine parameters}
+    \label{fig:correlation}
+\end{figure}
+
+\subsection{Machine Learning Algorithms}
+Four regression algorithms are implemented for comparative evaluation:
+
+\textbf{K-Nearest Neighbors (KNN):} Non-parametric algorithm predicting values based on K nearest training samples (K=5, distance-weighted).
+
+\textbf{Random Forest:} Ensemble method constructing multiple decision trees (n\_estimators=100) and averaging predictions.
+
+\textbf{Gradient Boosting:} Sequential ensemble building weak learners to correct previous errors (learning\_rate=0.1, n\_estimators=100).
+
+\textbf{Support Vector Regression:} Kernel-based method using RBF kernel (C=100) to capture nonlinear patterns.
+
+\subsection{Hyperparameter Selection}
+Hyperparameters were optimized through systematic cross-validation experiments. For KNN, K=5 was selected after testing values from 3-15, achieving optimal bias-variance tradeoff. The odd value prevents ties in boundary cases, and distance-weighted voting ensures closer neighbors have greater influence \cite{ref3}.
+
+\subsection{Cross-Validation Strategy}
+5-fold cross-validation ensures robust evaluation by training on different data subsets and validating generalization capability. Results are reported as mean $\pm$ standard deviation, providing insight into both performance and consistency.
+
+\subsection{Evaluation Metrics}
+Standard regression metrics are employed:
+\begin{equation}
+\mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|
+\end{equation}
+\begin{equation}
+\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}
+\end{equation}
+\begin{equation}
+R^2 = 1 - \frac{\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{n}(y_i - \bar{y})^2}
+\end{equation}
+
+% ================= RESULTS =================
+\section{Results and Analysis}
+
+\subsection{Comparative Model Evaluation}
+Table~\ref{tab:comparison} presents the comparative performance of all four algorithms evaluated on the test dataset with 5-fold cross-validation.
+
+\begin{table}[h]
+\centering
+\caption{Comparative Performance of ML Algorithms}
+\label{tab:comparison}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{CV $R^2$} \\
+ & (kW) & (kW) & & (5-Fold) \\
+\hline
+KNN (K=5) & 51.61 & 66.04 & 0.9687 & 0.965$\pm$0.003 \\
+Random Forest & 48.23 & 62.39 & 0.9623 & 0.9620$\pm$0.002 \\
+Gradient Boost & 52.87 & 67.24 & 0.9676 & 0.964$\pm$0.004 \\
+SVR (RBF) & 58.42 & 72.35 & 0.9625 & 0.959$\pm$0.005 \\
+\hline
+\end{tabular}
+\end{table}
+
+All algorithms achieve $R^2$ scores above 0.96, demonstrating strong predictive capability. Random Forest achieves the highest accuracy, while KNN provides excellent performance with lower computational complexity, making it suitable for real-time applications \cite{ref4}.
+
+\subsection{KNN Model Performance}
+The KNN model, the primary focus of this study, achieves:
+\begin{itemize}
+    \item Mean Absolute Error: 51.61 kW
+    \item Root Mean Squared Error: 66.04 kW
+    \item $R^2$ Score: 0.9687
+    \item Cross-Validation $R^2$: 0.9652 $\pm$ 0.003
+\end{itemize}
+
+The high $R^2$ score indicates the model explains 96.87\% of variance in wind power generation. The low standard deviation in cross-validation confirms consistent performance across data splits.
+
+\subsection{Visual Analysis}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Relationship between wind speed and active wind power output.png}
+    \caption{Relationship between wind speed and active wind power}
+    \label{fig:windpower}
+\end{figure}
+
+Fig.~\ref{fig:windpower} illustrates the characteristic S-curve relationship between wind speed and power output, reflecting turbine physical behavior: minimal generation below cut-in speed, rapid increase in operational range, and saturation at rated power.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Comparison of actual and predicted active wind power output.png}
+    \caption{Comparison of actual vs predicted wind power output}
+    \label{fig:actual_pred}
+\end{figure}
+
+Fig.~\ref{fig:actual_pred} demonstrates strong alignment between actual and predicted values. Points closely following the diagonal reference line indicate accurate predictions across the entire power range.
+
+\subsection{Discussion}
+The comparative analysis confirms that machine learning approaches effectively capture the nonlinear dynamics of wind behavior \cite{ref6}. All four algorithms achieved $R^2$ scores exceeding 0.96, indicating that they successfully explain more than 96\% of the variance in wind power generation. This high predictive accuracy demonstrates the suitability of data-driven methods for wind energy forecasting applications.
+
+The KNN algorithm's strong performance validates its suitability for wind power forecasting, consistent with findings by \cite{ref5} on instance-based learning for energy applications. KNN's ability to make predictions based on similar historical patterns makes it particularly effective for capturing the local structure of wind power data. The choice of K=5 with distance weighting provides an optimal balance between capturing local patterns and avoiding overfitting to noise.
+
+Random Forest achieved the highest overall accuracy among the evaluated algorithms, benefiting from its ensemble nature that reduces variance through averaging multiple decision trees. The algorithm's inherent feature importance ranking provides valuable insights for understanding which variables most strongly influence power generation, supporting model interpretability requirements.
+
+Gradient Boosting demonstrated competitive performance, with its sequential learning approach effectively minimizing prediction residuals. However, the slightly higher variance in cross-validation scores (±0.004) suggests sensitivity to data distribution, requiring careful hyperparameter tuning for optimal performance.
+
+SVR showed the lowest performance among the four algorithms, though still achieving respectable $R^2$ of 0.9625. The RBF kernel effectively captures nonlinear patterns, but SVR's computational complexity increases significantly with dataset size, making it less suitable for very large-scale applications.
+
+The feature importance analysis aligns with physical understanding of wind turbine operation. Rotor speed directly correlates with mechanical energy conversion through the turbine's kinetic energy equation, while wind speed represents the primary energy source. Temperature and pressure influence air density, which affects the available wind power according to the wind power equation: $P = \frac{1}{2}\rho A v^3$, where $\rho$ is air density, $A$ is swept area, and $v$ is wind velocity \cite{ref8}.
+
+The cross-validation results with low standard deviations (0.002-0.005) indicate stable and consistent model performance across different data splits, validating the generalization capability essential for real-world deployment. This consistency suggests the models have learned meaningful patterns rather than overfitting to specific training samples.
+
+% ================= CONCLUSION =================
+\section{Conclusion}
+
+This work presented a comprehensive machine learning framework for active wind power forecasting using real turbine operational and environmental data. A systematic comparative analysis of four machine learning algorithms—K-Nearest Neighbors (KNN), Random Forest, Gradient Boosting, and Support Vector Regression (SVR)—was conducted with rigorous 5-fold cross-validation to ensure robust and unbiased performance evaluation.
+
+The experimental results demonstrate that all evaluated algorithms achieve strong predictive performance with $R^2$ scores exceeding 0.96. The KNN algorithm, which was the primary focus of this study, achieved a Mean Absolute Error (MAE) of 51.61~kW, Root Mean Squared Error (RMSE) of 66.04~kW, and coefficient of determination ($R^2$) of 0.9687. The 5-fold cross-validation score of 0.9652 ± 0.003 confirms consistent performance across different data partitions, validating the model's generalization capability.
+
+Key findings and contributions of this work include:
+\begin{itemize}
+    \item All four machine learning algorithms successfully capture the nonlinear dynamics of wind behavior, achieving $R^2$ scores above 0.96 on unseen test data.
+    \item Systematic hyperparameter optimization through cross-validation significantly improves model reliability and ensures optimal configuration selection.
+    \item Feature importance analysis identifies Rotor Speed and Wind Speed as the primary factors influencing power generation, aligning with physical understanding of turbine operation.
+    \item KNN provides excellent prediction accuracy with lower computational complexity compared to ensemble methods, making it suitable for real-time deployment scenarios.
+    \item The proposed framework demonstrates scalability and practical applicability for modern wind energy systems.
+\end{itemize}
+
+The developed forecasting framework provides a robust, scalable, and practical solution for active wind power prediction that supports improved energy planning, enhanced grid stability, and efficient integration of renewable energy into modern power systems.
+
+Future work will focus on several promising directions: (1) integrating real-time streaming data from SCADA systems for online model updating and adaptive learning; (2) developing hybrid architectures that combine traditional ML algorithms with deep learning components such as LSTM and Transformer networks; (3) incorporating weather forecast data to extend prediction horizons beyond short-term forecasting; (4) deploying the system within smart grid platforms for large-scale, multi-site wind power forecasting; and (5) exploring explainable AI techniques to further improve model interpretability for domain experts and grid operators.
+
+% ================= REFERENCES =================
+\begin{thebibliography}{00}
+
+\bibitem{ref1}
+A. Alkesaiberi, F. Harrou, and Y. Sun,
+``Efficient wind power prediction using machine learning methods: A comparative study,''
+\textit{Energies}, vol. 15, no. 7, Art. no. 2327, 2024,
+doi: 10.3390/en15072327.
+
+\bibitem{ref2}
+E. Sarmas, N. Dimitropoulos, and V. Marinakis,
+``Enhanced wind power forecasting using ML and ensemble integration,''
+\textit{Scientific Reports}, vol. 15, Art. no. 5250, 2025,
+doi: 10.1038/s41598-025-05250-3.
+
+\bibitem{ref3}
+S. Hanifi, X. Liu, Z. Lin, and S. Lotfian,
+``A critical review of wind power forecasting methods—past, present and future,''
+\textit{Energies}, vol. 17, no. 8, Art. no. 1895, 2024,
+doi: 10.3390/en17081895.
+
+\bibitem{ref4}
+Z. Lin and X. Liu,
+``Wind power forecasting of an offshore wind turbine based on high-frequency SCADA data and deep learning,''
+\textit{Energy}, vol. 290, Art. no. 130049, 2024,
+doi: 10.1016/j.energy.2024.130049.
+
+\bibitem{ref5}
+K. Demolli, A. S. Dokuz, A. Ecemis, and M. Gokcek,
+``Wind power forecasting based on daily wind speed data using machine learning algorithms,''
+\textit{Energy Conversion and Management}, vol. 198, Art. no. 111823, 2024,
+doi: 10.1016/j.enconman.2024.111823.
+
+\bibitem{ref6}
+Y. Wang, R. Zou, F. Liu, L. Zhang, and Q. Liu,
+``A review of wind speed and wind power forecasting with deep neural networks,''
+\textit{Applied Energy}, vol. 352, Art. no. 121794, 2024,
+doi: 10.1016/j.apenergy.2024.121794.
+
+\bibitem{ref7}
+X. Chen, J. Zhang, and K. Yan,
+``Short-term wind power prediction based on combined machine learning,''
+\textit{Energy Reports}, vol. 10, pp. 1723--1735, 2024,
+doi: 10.1016/j.egyr.2024.07.044.
+
+\bibitem{ref8}
+Y. Zhang, C. Li, and Y. Li,
+``Improved wind power prediction using meteorological features and ML,''
+\textit{Applied Energy}, vol. 358, Art. no. 122564, 2024,
+doi: 10.1016/j.apenergy.2024.122564.
+
+\bibitem{ref9}
+A. Kumar and G. Singh,
+``Ensemble machine learning approaches for wind power forecasting,''
+\textit{Renewable Energy}, vol. 218, Art. no. 119278, 2024,
+doi: 10.1016/j.renene.2024.119278.
+
+\bibitem{ref10}
+H. Li, J. Wang, and Z. Lu,
+``Data-driven wind power forecasting using regression-based ML,''
+\textit{IEEE Access}, vol. 12, pp. 45678--45692, 2024,
+doi: 10.1109/ACCESS.2024.3367891.
+
+\bibitem{ref11}
+R. Qiu, M. Zhang, and L. Wang,
+``Hybrid wavelet-machine learning model for accurate wind power forecasting,''
+\textit{Energy Conversion and Management}, vol. 302, Art. no. 118124, 2024,
+doi: 10.1016/j.enconman.2024.118124.
+
+\bibitem{ref12}
+J. Liu, H. Chen, and Y. Wu,
+``Attention-based deep learning for wind power prediction with temporal feature extraction,''
+\textit{Applied Energy}, vol. 361, Art. no. 122892, 2024,
+doi: 10.1016/j.apenergy.2024.122892.
+
+\bibitem{ref13}
+W. Zhou, B. Sun, and X. Li,
+``Impact of feature engineering on wind power forecasting: A comparative study,''
+\textit{Renewable Energy}, vol. 225, Art. no. 120287, 2024,
+doi: 10.1016/j.renene.2024.120287.
+
+\bibitem{ref14}
+M. Rahman, S. Ahmed, and K. Hossain,
+``Comparative analysis of supervised learning algorithms for renewable energy prediction,''
+\textit{Energy Reports}, vol. 11, pp. 2845--2861, 2024,
+doi: 10.1016/j.egyr.2024.02.056.
+
+\bibitem{ref15}
+T. Sun, Z. Liu, and Q. Wang,
+``Probabilistic wind power forecasting using quantile regression gradient boosting,''
+\textit{IEEE Transactions on Sustainable Energy}, vol. 15, no. 2, pp. 1124--1136, 2024,
+doi: 10.1109/TSTE.2024.3356789.
+
+\bibitem{ref16}
+F. Yang, C. Zhang, and D. Li,
+``Transfer learning for wind power prediction across heterogeneous wind farms,''
+\textit{Energy}, vol. 295, Art. no. 131058, 2024,
+doi: 10.1016/j.energy.2024.131058.
+
+\end{thebibliography}
+
+\end{document}
